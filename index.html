@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mode="developer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devanjan Das — Computer Science Engineering Student, Aspiring Software Developer & Cybersecurity Enthusiast. Personal portfolio showcasing skills and projects.">
+  <title>Devanjan Das | CSE Student &amp; Aspiring Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="image" href="assets/profile.jpg" fetchpriority="high">
+
+  <!-- Google Fonts: Display, Body, Mono & Multilingual Noto Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Playfair+Display:ital,wght@0,800;0,900;1,400;1,500&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <noscript><style>#intro{display:none !important;}</style></noscript>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Gold Scroll-Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Vertical Chapter Indicator (Right Edge) -->
+  <div class="chapter-indicator" id="chapter-indicator" aria-hidden="true">01 // HELLO</div>
+
+  <!-- Custom Cursor Glow (desktop pointer devices only) -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Page-Wide Animated Forest Scene -->
+  <div class="page-scene" id="page-scene" aria-hidden="true">
+    <!-- 1. Sky & Scroll-Driven Mood Layers -->
+    <div class="page-scene__sky">
+      <div class="sky-mood sky-mood--hero"></div>
+      <div class="sky-mood sky-mood--mid"></div>
+      <div class="sky-mood sky-mood--bottom"></div>
+      <div class="page-scene__glow"></div>
+    </div>
+
+    <!-- 2. Far Trees (Scroll Speed 0.05) -->
+    <div class="page-scene__layer page-scene__trees--far" data-scroll-speed="0.05" data-parallax="4">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="none" class="trees-svg">
+        <path d="M0,520 L0,310 L36,255 L64,300 L98,230 L134,295 L168,245 L204,305 L242,220 L282,295 L322,250 L364,305 L404,235 L446,298 L492,248 L536,308 L580,228 L624,295 L668,242 L712,302 L756,225 L802,292 L846,246 L890,305 L936,232 L982,296 L1026,248 L1072,304 L1116,222 L1162,294 L1208,244 L1254,302 L1298,236 L1344,298 L1392,252 L1440,300 L1440,520 Z"/>
+      </svg>
+      <div class="page-scene__far-mist"></div>
+    </div>
+
+    <!-- 3. Mid Trees (Scroll Speed 0.12) -->
+    <div class="page-scene__layer page-scene__trees--mid" data-scroll-speed="0.12" data-parallax="10">
+      <svg viewBox="0 0 1440 560" preserveAspectRatio="none" class="trees-svg">
+        <path d="M0,560 L0,340 L28,275 L56,330 L88,200 L122,315 L154,245 L186,328 L224,185 L264,310 L300,248 L338,332 L382,215 L422,320 L460,258 L498,336 L540,195 L582,318 L620,252 L660,335 L704,210 L748,322 L788,260 L828,338 L874,190 L918,315 L958,250 L998,334 L1042,208 L1086,324 L1128,254 L1168,336 L1214,196 L1258,318 L1298,256 L1340,332 L1384,225 L1440,330 L1440,560 Z"/>
+      </svg>
+    </div>
+
+    <!-- 4. Near Trees & Framing Foliage with Gold Rim Light (Scroll Speed 0.25) -->
+    <div class="page-scene__layer page-scene__trees--near" data-scroll-speed="0.25" data-parallax="20">
+      <svg viewBox="0 0 1440 620" preserveAspectRatio="none" class="trees-svg">
+        <path class="near-tree-path" d="M-20,620 L-20,55 L34,170 L10,170 L64,300 L30,300 L92,435 L138,335 L174,445 L228,370 L275,620 Z"/>
+        <path class="near-tree-path" d="M1460,620 L1460,65 L1404,180 L1428,180 L1372,310 L1406,310 L1344,440 L1296,340 L1258,450 L1200,378 L1155,620 Z"/>
+        <path class="near-tree-path" d="M0,620 L0,475 Q360,440 720,470 T1440,462 L1440,620 Z"/>
+      </svg>
+    </div>
+
+    <!-- 5. Drifting Mist Bands -->
+    <div class="page-scene__mist">
+      <div class="mist-band mist-band--1"></div>
+      <div class="mist-band mist-band--2"></div>
+    </div>
+
+    <!-- 6. Single Page-Wide Canvas for Fireflies & Light Trails -->
+    <canvas id="page-fireflies-canvas" class="page-scene__canvas"></canvas>
+
+    <!-- 7. Birds Layer -->
+    <div class="page-scene__birds" id="page-birds">
+      <div class="bird-flight bird-flight--1">
+        <svg viewBox="0 0 60 32" class="bird-svg" fill="none">
+          <ellipse cx="30" cy="18" rx="4.5" ry="2.2" fill="currentColor"/>
+          <path class="bird-wing bird-wing--left" d="M27,17 Q17,5 4,11 Q16,13 26,18 Z" fill="currentColor"/>
+          <path class="bird-wing bird-wing--right" d="M33,17 Q43,5 56,11 Q44,13 34,18 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="bird-flight bird-flight--2">
+        <svg viewBox="0 0 60 32" class="bird-svg" fill="none">
+          <ellipse cx="30" cy="18" rx="4.5" ry="2.2" fill="currentColor"/>
+          <path class="bird-wing bird-wing--left" d="M27,17 Q17,5 4,11 Q16,13 26,18 Z" fill="currentColor"/>
+          <path class="bird-wing bird-wing--right" d="M33,17 Q43,5 56,11 Q44,13 34,18 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="bird-flight bird-flight--3">
+        <svg viewBox="0 0 60 32" class="bird-svg" fill="none">
+          <ellipse cx="30" cy="18" rx="4.5" ry="2.2" fill="currentColor"/>
+          <path class="bird-wing bird-wing--left" d="M27,17 Q17,5 4,11 Q16,13 26,18 Z" fill="currentColor"/>
+          <path class="bird-wing bird-wing--right" d="M33,17 Q43,5 56,11 Q44,13 34,18 Z" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. CINEMATIC INTRO OVERLAY -->
+  <div class="intro-overlay" id="intro">
+    <div class="intro-half intro-half--top" aria-hidden="true"></div>
+    <div class="intro-half intro-half--bottom" aria-hidden="true"></div>
+
+    <div class="intro-fireflies" aria-hidden="true">
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+      <span class="intro-firefly"></span>
+    </div>
+
+    <button type="button" class="intro-skip" id="intro-skip" aria-label="Skip intro">Skip</button>
+
+    <div class="intro-center" id="intro-center">
+      <div class="intro-greeting" id="intro-greeting" lang="en" dir="ltr" aria-hidden="true">
+        <span class="intro-dot"></span>
+        <span class="intro-word" id="intro-word">Hello</span>
+      </div>
+    </div>
+
+    <div class="intro-footer" id="intro-footer">
+      <span class="intro-label">LOADING PORTFOLIO</span>
+      <div class="intro-counter" role="status" aria-live="polite">
+        <span class="intro-digits" id="intro-digits">000</span><span class="intro-pct">%</span>
+      </div>
+    </div>
+
+    <div class="intro-progress-line" id="intro-progress-line" aria-hidden="true"></div>
+  </div>
+
+  <!-- Skip to Main Content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 2. STICKY NAVBAR -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand" aria-label="Devanjan Das Home">
+        <span class="brand-mark">&lt;DD/&gt;</span>
+        <span class="brand-name">Devanjan</span>
+      </a>
+
+      <!-- Mode Switcher (Personal / Developer) -->
+      <div class="mode-switcher" role="group" aria-label="Portfolio Mode Switcher">
+        <button type="button" class="mode-btn" data-mode-target="personal" aria-pressed="false">Personal</button>
+        <button type="button" class="mode-btn is-active" data-mode-target="developer" aria-pressed="true">Developer</button>
+      </div>
+
+      <!-- Desktop & Mobile Nav Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link is-active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        <li class="nav-dot-item" aria-hidden="true"><span class="nav-active-dot" id="nav-active-dot"></span></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle Dark/Light Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 3. HERO SECTION -->
+    <section class="hero-section section" id="hero" data-chapter="01 // HELLO">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-mode-badge">DEVELOPER MODE // CSE STUDENT</span>
+          </div>
+
+          <h1 class="hero-title" aria-label="Hi, I'm Devanjan">
+            <span class="italic-word" aria-hidden="true">Hi, I'm</span>
+            <span class="accent-word name-glitch-wrap" aria-hidden="true">
+              <span class="name-glitch-sizer">DEVANJAN</span>
+              <span class="name-glitch-text" id="hero-name-glitch">DEVANJAN</span>
+            </span>
+          </h1>
+
+          <p class="hero-typing-line" aria-live="polite">
+            <span class="typing-prefix">&gt;</span>
+            <span id="typing-text">Computer Science Student</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-tagline" id="hero-tagline">
+            Driven by curiosity, defined by creation.
+          </p>
+
+          <p class="hero-subcopy" id="hero-subcopy">
+            Exploring software development, cybersecurity, and AI/ML while building a strong foundation in code and problem solving.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Frosted-Glass Profile / Intro Card -->
+        <aside class="hero-card glass-surface panel-vanilla reveal" aria-label="Profile Summary Card">
+          <div class="hero-portrait-wrap" id="hero-portrait-wrap">
+            <img src="assets/profile.jpg" alt="Portrait of Devanjan Das" class="hero-portrait hero-portrait--color" id="hero-portrait-color" width="400" height="500" fetchpriority="high">
+            <img src="assets/profile-bw.jpg" alt="Portrait of Devanjan Das" class="hero-portrait hero-portrait--bw is-active" id="hero-portrait-bw" width="400" height="500" aria-hidden="false">
+            <span class="hero-portrait-fallback" aria-hidden="true">DD</span>
+            <div class="hero-portrait-overlay">
+              <h2 class="hero-portrait-name">Devanjan Das</h2>
+              <p class="hero-portrait-role">B.Tech CSE Student</p>
+            </div>
+          </div>
+
+          <div class="profile-terminal">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <small id="card-terminal-title">profile.dev.json</small>
+            </div>
+            <div class="terminal-body" id="card-terminal-body">
+              <p><span class="t-key">focus:</span> <span class="t-val">"Software Dev &amp; Cybersecurity"</span></p>
+              <p><span class="t-key">learning:</span> <span class="t-val">"HTML, CSS, JS, Python, C"</span></p>
+              <p><span class="t-key">mindset:</span> <span class="t-val">"Experiment. Learn. Build."</span></p>
+            </div>
+          </div>
+
+          <div class="profile-card-footer">
+            <a href="https://github.com/DevBuilds" target="_blank" rel="noopener noreferrer" class="profile-link">
+              GitHub: @DevBuilds
+            </a>
+            <a href="#contact" class="profile-link text-coral">Get in touch &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT SECTION -->
+    <section class="about-section section" id="about" data-chapter="02 // ABOUT">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">02 // ABOUT</span>
+          <h2 class="section-title"><span class="italic-word">Curiosity Meets</span> <span class="accent-word">Creation</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio glass-surface panel-vanilla reveal">
+            <p class="bio-lead" id="about-mode-lead">
+              I'm Devanjan Das, a first-year B.Tech Computer Science and Engineering student at Government College of Engineering Kalahandi. I'm building my foundation from the ground up: Python and C for programming, and HTML, CSS and JavaScript for the web. I learn best by making things, so I've built a fitness app called GenFit, a movie recommender that ranks films by similarity, and this portfolio. Alongside development, cybersecurity is the area that pulls me in the most, and I want to understand it properly, not just on the surface.
+            </p>
+            <div class="about-highlights" id="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-icon" aria-hidden="true">//</span>
+                <div>
+                  <h3>Learning by Building</h3>
+                  <p>Each project teaches me something new, from recommendation logic in Python to responsive design and animation on the web.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon" aria-hidden="true">//</span>
+                <div>
+                  <h3>Deeply Curious About Cybersecurity</h3>
+                  <p>It's the area that pulls me in the most. As a beginner, I've studied networking basics, the OSI model and encryption, and I keep learning through channels like HackerSploit. I'm fascinated by how systems get attacked and defended, and why vulnerabilities happen.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon" aria-hidden="true">//</span>
+                <div>
+                  <h3>Security-Minded Developer</h3>
+                  <p>My goal is to build software with security in mind from the start, and to grow toward a career where I can both build and protect.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Outdoor Photo Card + Compact Stat Row -->
+          <div class="about-aside">
+            <figure class="about-photo-card glass-surface panel-vanilla reveal">
+              <div class="about-photo-frame">
+                <img src="assets/profile-outdoor.jpg" alt="Devanjan Das outdoors" loading="lazy" width="360" height="480">
+                <div class="about-photo-tint" aria-hidden="true"></div>
+              </div>
+              <figcaption class="about-photo-caption">Beyond the screen</figcaption>
+            </figure>
+
+            <!-- Animated Stat Counters -->
+            <div class="stats-grid reveal" aria-label="Portfolio Statistics">
+              <article class="stat-card glass-surface">
+                <span class="stat-number" data-target="3" data-suffix="">0</span>
+                <h3 class="stat-label">Projects</h3>
+                <p class="stat-note">GenFit, Portfolio &amp; AIML</p>
+              </article>
+
+              <article class="stat-card glass-surface">
+                <span class="stat-number">1st</span>
+                <h3 class="stat-label">Year B.Tech</h3>
+                <p class="stat-note">Computer Science &amp; Engineering</p>
+              </article>
+
+              <article class="stat-card glass-surface">
+                <span class="stat-number" data-target="3" data-suffix="">0</span>
+                <h3 class="stat-label">Repositories</h3>
+                <p class="stat-note">on GitHub (DevBuilds)</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SKILLS SECTION -->
+    <section class="skills-section section" id="skills" data-chapter="03 // SKILLS">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">03 // SKILLS</span>
+          <h2 class="section-title"><span class="italic-word">Skills &amp;</span> <span class="accent-word">Interests</span></h2>
+          <p class="section-subtitle" id="skills-mode-subtitle">
+            The technical foundation I'm building, one project at a time.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Programming -->
+          <article class="skill-card glass-surface reveal" data-skill-group="dev">
+            <div class="skill-card-head">
+              <h3>Programming</h3>
+              <span class="skill-tag">Core</span>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-meta">
+                  <span>Python</span>
+                  <span class="level-badge">Beginner</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Python Beginner">
+                  <div class="progress-fill" data-progress="40"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-meta">
+                  <span>C Programming</span>
+                  <span class="level-badge">Beginner</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="C Programming Beginner">
+                  <div class="progress-fill" data-progress="35"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web Technologies -->
+          <article class="skill-card glass-surface reveal" data-skill-group="both">
+            <div class="skill-card-head">
+              <h3>Web Technologies</h3>
+              <span class="skill-tag">Currently Learning</span>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-meta">
+                  <span>HTML</span>
+                  <span class="level-badge">Currently Learning</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="HTML Currently Learning">
+                  <div class="progress-fill" data-progress="55"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-meta">
+                  <span>CSS</span>
+                  <span class="level-badge">Currently Learning</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="CSS Currently Learning">
+                  <div class="progress-fill" data-progress="50"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-meta">
+                  <span>JavaScript</span>
+                  <span class="level-badge">Currently Learning</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript Currently Learning">
+                  <div class="progress-fill" data-progress="40"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tools & Technologies -->
+          <article class="skill-card glass-surface reveal" data-skill-group="dev">
+            <div class="skill-card-head">
+              <h3>Tools &amp; Technologies</h3>
+              <span class="skill-tag">Workflow</span>
+            </div>
+            <div class="chip-list">
+              <span class="skill-chip">Git</span>
+              <span class="skill-chip">GitHub</span>
+              <span class="skill-chip">Google Antigravity</span>
+            </div>
+          </article>
+
+          <!-- Professional & Soft Skills -->
+          <article class="skill-card glass-surface reveal" data-skill-group="personal">
+            <div class="skill-card-head">
+              <h3>Professional &amp; Soft Skills</h3>
+              <span class="skill-tag">Mindset</span>
+            </div>
+            <div class="chip-list">
+              <span class="skill-chip">Problem Solving</span>
+              <span class="skill-chip">Critical Thinking</span>
+              <span class="skill-chip">Communication</span>
+              <span class="skill-chip">Teamwork &amp; Collaboration</span>
+              <span class="skill-chip">Creative Thinking</span>
+              <span class="skill-chip">Adaptability</span>
+              <span class="skill-chip">Time Management</span>
+              <span class="skill-chip">Self-Learning</span>
+              <span class="skill-chip">Research &amp; Analysis</span>
+              <span class="skill-chip">Presentation Skills</span>
+            </div>
+          </article>
+
+          <!-- Areas of Interest -->
+          <article class="skill-card glass-surface reveal skill-card--wide" data-skill-group="both">
+            <div class="skill-card-head">
+              <h3>Areas of Interest</h3>
+              <span class="skill-tag">Exploring</span>
+            </div>
+            <div class="chip-list">
+              <span class="skill-chip chip-accent">Artificial Intelligence</span>
+              <span class="skill-chip chip-accent">Machine Learning</span>
+              <span class="skill-chip chip-accent">Cybersecurity <span class="level-badge">Learning</span></span>
+              <span class="skill-chip chip-accent">Networking Basics <span class="level-badge">Beginner</span></span>
+              <span class="skill-chip chip-accent">OSI Model <span class="level-badge">Beginner</span></span>
+              <span class="skill-chip chip-accent">Encryption <span class="level-badge">Beginner</span></span>
+              <span class="skill-chip chip-accent">Software Development</span>
+              <span class="skill-chip chip-accent">Web Development</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROJECTS SECTION -->
+    <section class="projects-section section" id="projects" data-chapter="04 // WORK">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">04 // WORK</span>
+          <h2 class="section-title"><span class="italic-word">Featured</span> <span class="accent-word">Projects</span></h2>
+          <p class="section-subtitle">
+            Filter by category or click a card to see details.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="app">App / Mobile</button>
+          <button type="button" class="filter-btn" data-filter="web">Web</button>
+          <button type="button" class="filter-btn" data-filter="aiml">AI / ML</button>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1: GenFit -->
+          <article class="project-card glass-surface panel-vanilla reveal" data-category="app" data-project-id="genfit" tabindex="0" role="button" aria-label="View details for GenFit">
+            <div class="project-thumb cover-scene cover-scene--genfit">
+              <div class="cover-violet-glow" aria-hidden="true"></div>
+              <div class="cover-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="genfit-cover-grid">
+                <div class="genfit-cover-brand">
+                  <div class="genfit-logo-wrap">
+                    <img src="assets/genfit/genfit-logo.png" alt="GenFit logo" class="genfit-logo" loading="lazy" width="64" height="64">
+                    <span class="genfit-logo-fallback" aria-hidden="true">G</span>
+                  </div>
+                  <span class="genfit-wordmark">GenFit</span>
+                  <span class="genfit-tagline">Smarter Fitness. Local Fuel. Stronger Campus.</span>
+                </div>
+                <div class="genfit-cover-phones">
+                  <div class="genfit-chip genfit-chip--1" aria-hidden="true">Pose detection</div>
+                  <div class="genfit-chip genfit-chip--2" aria-hidden="true">Mess menu</div>
+                  <div class="genfit-chip genfit-chip--3" aria-hidden="true">Odisha Trail</div>
+                  <div class="genfit-phone genfit-phone--back">
+                    <img src="assets/genfit/genfit-journey.jpg" alt="GenFit Odisha Fitness Trail journey screen" loading="lazy" width="180" height="360">
+                    <span class="cover-fallback-title">GenFit</span>
+                  </div>
+                  <div class="genfit-phone genfit-phone--front">
+                    <img src="assets/genfit/genfit-workout.jpg" alt="GenFit AI workout coach with pose detection" loading="lazy" width="180" height="360">
+                    <span class="cover-fallback-title">GenFit</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cover-scrim" aria-hidden="true"></div>
+              <span class="project-badge">App / Mobile</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">GenFit</h3>
+              <p class="project-desc">
+                A campus fitness and wellness app built with Flutter. It counts push-ups and squats with the phone camera, tracks hostel meals, and turns steps into a journey across Odisha.
+              </p>
+              <div class="project-tech">
+                <span>Flutter</span>
+                <span>Dart</span>
+                <span>ML Kit</span>
+                <span>Android</span>
+              </div>
+              <span class="project-more">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Personal Portfolio -->
+          <article class="project-card glass-surface panel-vanilla reveal" data-category="web" data-project-id="portfolio" tabindex="0" role="button" aria-label="View details for Personal Portfolio">
+            <div class="project-thumb cover-scene cover-scene--browser">
+              <div class="cover-glow" aria-hidden="true"></div>
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small class="browser-frame__url">devanjan.dev</small>
+                </div>
+                <div class="browser-frame__viewport">
+                  <img src="assets/projects/portfolio.jpg" alt="Personal Portfolio responsive website preview" loading="lazy" width="640" height="380">
+                  <span class="cover-fallback-title">Personal Portfolio</span>
+                </div>
+              </div>
+              <div class="cover-scrim" aria-hidden="true"></div>
+              <span class="project-badge">Web</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Personal Portfolio</h3>
+              <p class="project-desc">
+                A responsive personal portfolio with a forest-themed animated background, a theme switcher with a shatter transition, and an interactive project showcase.
+              </p>
+              <div class="project-tech">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+              <span class="project-more">View details &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Movie Recommender -->
+          <article class="project-card glass-surface panel-vanilla reveal" data-category="aiml" data-project-id="aiml" tabindex="0" role="button" aria-label="View details for Movie Recommender">
+            <div class="project-thumb cover-scene cover-scene--browser">
+              <div class="cover-glow" aria-hidden="true"></div>
+              <div class="browser-frame">
+                <div class="browser-frame__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <small class="browser-frame__url">movie-recommender</small>
+                </div>
+                <div class="browser-frame__viewport">
+                  <img src="assets/projects/movie-recommender.jpg" alt="Movie Recommender web application preview" loading="lazy" width="640" height="380">
+                  <span class="cover-fallback-title">Movie Recommender</span>
+                </div>
+              </div>
+              <div class="cover-scrim" aria-hidden="true"></div>
+              <span class="project-badge">AI / ML</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Movie Recommender</h3>
+              <p class="project-desc">
+                A Python web app for movie discovery. Type a movie you like or describe a mood, and get matching recommendations ranked by a similarity match score.
+              </p>
+              <div class="project-tech">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>scikit-learn</span>
+                <span>TF-IDF</span>
+                <span>pandas</span>
+              </div>
+              <span class="project-more">View details &rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION (Achievements omitted as requested until real achievements are provided) -->
+    <section class="contact-section section" id="contact" data-chapter="05 // CONTACT">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">05 // CONTACT</span>
+          <h2 class="section-title"><span class="italic-word">Get In</span> <span class="accent-word">Touch</span></h2>
+          <p class="section-subtitle">
+            Have a question, idea, or collaboration in mind? Send a message or connect directly.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Panel -->
+          <aside class="contact-info glass-surface reveal">
+            <h3>Direct Channels</h3>
+            <p class="contact-intro">
+              I'm always open to learning opportunities, student collaborations, and discussions around software development or cybersecurity.
+            </p>
+
+            <ul class="contact-links">
+              <li>
+                <span class="contact-link-label">Email</span>
+                <a href="mailto:dev.ind@outlook.com" class="contact-link-value">dev.ind@outlook.com</a>
+              </li>
+              <li>
+                <span class="contact-link-label">GitHub</span>
+                <a href="https://github.com/DevBuilds" target="_blank" rel="noopener noreferrer" class="contact-link-value">github.com/DevBuilds</a>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Contact Form with Live Validation & Mailto Fallback -->
+          <form class="contact-form glass-surface panel-vanilla reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Your name" required minlength="2" autocomplete="name">
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" placeholder="you@example.com" required autocomplete="email">
+                <span class="field-error" id="error-email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="What is this regarding?" required minlength="3">
+              <span class="field-error" id="error-subject" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Write your message here..." required minlength="10"></textarea>
+              <span class="field-error" id="error-message" aria-live="polite"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                <span>Send Message</span>
+              </button>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year">2026</span> Devanjan Das. Built with HTML, CSS &amp; vanilla JavaScript.</p>
+      <p class="footer-tagline">Driven by curiosity, defined by creation.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog glass-surface panel-vanilla" id="modal-dialog" tabindex="-1">
+      <header class="modal-header">
+        <div class="modal-header-text">
+          <span class="modal-category" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-scroll-body" id="modal-scroll-body" tabindex="0">
+        <div class="modal-media" id="modal-media"></div>
+
+        <div class="modal-content">
+          <p class="modal-subtitle" id="modal-subtitle" hidden></p>
+          <p class="modal-desc" id="modal-desc"></p>
+          <p class="modal-note" id="modal-note"></p>
+          <div class="modal-highlights" id="modal-highlights" hidden></div>
+          <div class="modal-gallery" id="modal-gallery" hidden></div>
+
+          <div class="modal-tech" id="modal-tech"></div>
+
+          <div class="modal-links" id="modal-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close screenshot preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <img src="" alt="" id="lightbox-image" class="lightbox-image">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

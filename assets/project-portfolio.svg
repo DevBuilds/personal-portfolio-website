@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172640"/>
+      <stop offset="100%" stop-color="#101D35"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#g2)"/>
+  <circle cx="140" cy="80" r="120" fill="#FF796C" fill-opacity="0.1"/>
+  <!-- Browser window -->
+  <rect x="86" y="52" width="468" height="276" rx="16" fill="#0D172A" stroke="#F5EBDD" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="86" y="52" width="468" height="36" rx="16" fill="#172640"/>
+  <circle cx="112" cy="70" r="5" fill="#FF796C"/>
+  <circle cx="130" cy="70" r="5" fill="#E9DFCE" fill-opacity="0.45"/>
+  <circle cx="148" cy="70" r="5" fill="#718096" fill-opacity="0.5"/>
+  <rect x="210" y="62" width="220" height="16" rx="8" fill="#101D35"/>
+  <!-- Layout wireframe -->
+  <rect x="118" y="114" width="200" height="24" rx="6" fill="#F5EBDD" fill-opacity="0.85"/>
+  <rect x="118" y="150" width="160" height="12" rx="6" fill="#718096" fill-opacity="0.6"/>
+  <rect x="118" y="172" width="140" height="12" rx="6" fill="#718096" fill-opacity="0.45"/>
+  <rect x="118" y="204" width="96" height="30" rx="8" fill="#FF796C"/>
+  <rect x="226" y="204" width="96" height="30" rx="8" stroke="#F5EBDD" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Glass card -->
+  <rect x="358" y="114" width="164" height="170" rx="14" fill="#172640" stroke="#FF796C" stroke-opacity="0.4"/>
+  <circle cx="440" cy="170" r="28" fill="#101D35" stroke="#FF796C" stroke-width="2"/>
+  <rect x="386" y="216" width="108" height="10" rx="5" fill="#F5EBDD" fill-opacity="0.7"/>
+  <rect x="402" y="238" width="76" height="8" rx="4" fill="#718096" fill-opacity="0.6"/>
+  <text x="36" y="356" fill="#E9DFCE" fill-opacity="0.65" font-family="monospace" font-size="13">PERSONAL PORTFOLIO // HTML · CSS · JS</text>
+</svg>

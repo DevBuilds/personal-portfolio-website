@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172640"/>
+      <stop offset="100%" stop-color="#0D172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#g1)"/>
+  <circle cx="520" cy="70" r="140" fill="#FF796C" fill-opacity="0.12"/>
+  <circle cx="120" cy="320" r="110" fill="#F5EBDD" fill-opacity="0.05"/>
+  <!-- Phone frame -->
+  <rect x="235" y="42" width="170" height="296" rx="24" fill="#101D35" stroke="#F5EBDD" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="292" y="54" width="56" height="6" rx="3" fill="#718096" fill-opacity="0.5"/>
+  <!-- Fitness ring inside phone -->
+  <circle cx="320" cy="146" r="44" stroke="#172640" stroke-width="10"/>
+  <circle cx="320" cy="146" r="44" stroke="#FF796C" stroke-width="10" stroke-dasharray="210 276" stroke-linecap="round" transform="rotate(-90 320 146)"/>
+  <path d="M304 146h10l6-14 8 26 6-12h10" stroke="#F5EBDD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Workout bars -->
+  <rect x="258" y="218" width="124" height="24" rx="8" fill="#172640"/>
+  <rect x="266" y="226" width="68" height="8" rx="4" fill="#FF796C" fill-opacity="0.8"/>
+  <rect x="258" y="252" width="124" height="24" rx="8" fill="#172640"/>
+  <rect x="266" y="260" width="92" height="8" rx="4" fill="#F5EBDD" fill-opacity="0.45"/>
+  <rect x="258" y="286" width="124" height="24" rx="8" fill="#172640"/>
+  <rect x="266" y="294" width="52" height="8" rx="4" fill="#718096" fill-opacity="0.7"/>
+  <!-- Label -->
+  <text x="36" y="346" fill="#E9DFCE" fill-opacity="0.65" font-family="monospace" font-size="13">GENFIT // WORKOUT TRACKER</text>
+</svg>
