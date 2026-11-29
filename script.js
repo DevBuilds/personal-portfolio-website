@@ -95,11 +95,21 @@ const PROJECTS_DATA = {
     category: 'Web',
     image: 'assets/projects/portfolio.jpg',
     alt: 'Personal Portfolio responsive website preview',
-    address: 'devanjan.dev',
+    address: 'devbuilds.github.io',
     description: 'A responsive personal portfolio with a forest-themed animated background, a theme switcher with a shatter transition, and an interactive project showcase.',
     note: 'Built with semantic HTML, modern CSS, and vanilla JavaScript.',
     technologies: ['HTML', 'CSS', 'JavaScript'],
-    links: []
+    links: [
+      {
+        label: 'Live Site',
+        url: 'https://devbuilds.github.io/personal-portfolio-website/',
+        primary: true
+      },
+      {
+        label: 'Source Code',
+        url: 'https://github.com/DevBuilds/personal-portfolio-website'
+      }
+    ]
   },
   aiml: {
     title: 'Movie Recommender: Python Movie Discovery App',
